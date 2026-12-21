@@ -13,30 +13,63 @@
       "defaultTimezone": "Asia/Jerusalem (code default; the account stores the device's zone at creation, actual value unknown)"
     },
     "provenanceLegend": {
-      "db": "read from the production database (none in this file: the database was not reachable)",
+      "db": "read from the production database (none in this file: no LifeOS database with data was found)",
       "code_seed": "defined in lifeos/src/lib/seed.ts; created once for a new account; reflects the user's original requirements but the CURRENT state lives in the database",
       "code_default": "a default value in code, not a user choice",
       "conversation": "stated by the user in the project conversation",
       "missing": "no data found; NOT evidence that nothing was entered"
     },
     "recoveryStatus": {
-      "database": "NOT RECOVERED. Supabase project 'Rebel Intelligence' (payhbretgaxtrcltayzi) is paused (INACTIVE); not confirmed to be the LifeOS production database.",
+      "database": "CHECKED 2026-12-21 after restore: Supabase project 'Rebel Intelligence' (payhbretgaxtrcltayzi) contains NO LifeOS data (0 auth users, only an empty 'restaurants' table from Rebel AI POS). LifeOS either ran in local mode or used a different Supabase project/account (see NEXT_PUBLIC_SUPABASE_URL in Vercel).",
       "browserLocalData": "NOT ACCESSIBLE from the repository (local mode stores data in the device's browser storage, key 'lifeos:db:v1').",
       "howToComplete": "Export a backup from LifeOS (Settings → data → export, file lifeos-backup-YYYY-MM-DD.json) or restore the Supabase project; then run tools/extract_from_backup.mjs or tools/export_from_supabase.sql (see 09_DATA_INVENTORY.md)."
     }
   },
   "counts": {
-    "goals": { "found": 3, "provenance": "code_seed" },
-    "milestones": { "found": 0, "provenance": "missing" },
-    "objectives": { "found": 0, "provenance": "missing" },
-    "tasks_one_off": { "found": 0, "provenance": "missing" },
-    "tasks_recurring_routines": { "found": 3, "provenance": "code_seed" },
-    "task_occurrences_history": { "found": 0, "provenance": "missing" },
-    "completed_tasks": { "found": 0, "provenance": "missing" },
-    "habits": { "found": 0, "provenance": "missing" },
-    "habit_logs": { "found": 0, "provenance": "missing" },
-    "calendar_events": { "found": 0, "provenance": "missing" },
-    "reminders_explicit": { "found": 0, "provenance": "missing" }
+    "goals": {
+      "found": 3,
+      "provenance": "code_seed"
+    },
+    "milestones": {
+      "found": 0,
+      "provenance": "missing"
+    },
+    "objectives": {
+      "found": 0,
+      "provenance": "missing"
+    },
+    "tasks_one_off": {
+      "found": 0,
+      "provenance": "missing"
+    },
+    "tasks_recurring_routines": {
+      "found": 3,
+      "provenance": "code_seed"
+    },
+    "task_occurrences_history": {
+      "found": 0,
+      "provenance": "missing"
+    },
+    "completed_tasks": {
+      "found": 0,
+      "provenance": "missing"
+    },
+    "habits": {
+      "found": 0,
+      "provenance": "missing"
+    },
+    "habit_logs": {
+      "found": 0,
+      "provenance": "missing"
+    },
+    "calendar_events": {
+      "found": 0,
+      "provenance": "missing"
+    },
+    "reminders_explicit": {
+      "found": 0,
+      "provenance": "missing"
+    }
   },
   "goals": [
     {
@@ -51,13 +84,27 @@
       "targetValue": null,
       "targetValueRule": "upfront cost = price + license + gear + other (from info)",
       "financeAccountId": "acct-motorcycle",
-      "info_fields": ["model", "price", "licenseCost", "licenseNotes", "insuranceYearly", "gearCost", "maintenanceYearly", "otherCosts", "monthlySavingCapacity"],
+      "info_fields": [
+        "model",
+        "price",
+        "licenseCost",
+        "licenseNotes",
+        "insuranceYearly",
+        "gearCost",
+        "maintenanceYearly",
+        "otherCosts",
+        "monthlySavingCapacity"
+      ],
       "info_values": "missing",
       "targetDateRule": "default = startDate + 12 months; startDate confirmed by the user in onboarding",
       "startDate": null,
       "targetDate": null,
       "provenance": "code_seed",
-      "needsConfirmation": ["current status", "start/target dates", "all cost values"]
+      "needsConfirmation": [
+        "current status",
+        "start/target dates",
+        "all cost values"
+      ]
     },
     {
       "id": "goal-weight",
@@ -67,13 +114,21 @@
       "region": "health",
       "status_at_creation": "planning",
       "unit": "ק״ג",
-      "info": { "targetGain": 10 },
+      "info": {
+        "targetGain": 10
+      },
       "startValue": null,
       "targetValue": null,
       "startDate": null,
       "targetDate": null,
       "provenance": "code_seed",
-      "needsConfirmation": ["current weight", "start weight", "target weight", "dates", "status"]
+      "needsConfirmation": [
+        "current weight",
+        "start weight",
+        "target weight",
+        "dates",
+        "status"
+      ]
     },
     {
       "id": "goal-portfolio",
@@ -89,7 +144,11 @@
       "startDate": null,
       "targetDate": null,
       "provenance": "code_seed",
-      "needsConfirmation": ["current value", "dates", "status"]
+      "needsConfirmation": [
+        "current value",
+        "dates",
+        "status"
+      ]
     }
   ],
   "milestones": [],
@@ -110,7 +169,9 @@
       "recurrence": {
         "freq": "weekly",
         "interval": 1,
-        "byWeekday": [4],
+        "byWeekday": [
+          4
+        ],
         "weekdayName": "חמישי (Thursday)",
         "startDate": null,
         "startDateRule": "first Thursday on/after account creation (actual date missing)",
@@ -139,7 +200,9 @@
       "recurrence": {
         "freq": "weekly",
         "interval": 1,
-        "byWeekday": [2],
+        "byWeekday": [
+          2
+        ],
         "weekdayName": "שלישי (Tuesday)",
         "startDate": null,
         "startDateRule": "first Tuesday on/after account creation (actual date missing)",
@@ -154,7 +217,10 @@
       "status": "planned",
       "source": "seed",
       "provenance": "code_seed",
-      "relatedSettings": { "mealPrepDay": 2, "mealPrepBackupDay": 6 }
+      "relatedSettings": {
+        "mealPrepDay": 2,
+        "mealPrepBackupDay": 6
+      }
     },
     {
       "id": "routine-weekly-review",
@@ -170,7 +236,9 @@
       "recurrence": {
         "freq": "weekly",
         "interval": 1,
-        "byWeekday": [5],
+        "byWeekday": [
+          5
+        ],
         "weekdayName": "שישי (Friday)",
         "startDate": null,
         "startDateRule": "first Friday on/after account creation (actual date missing)",
@@ -192,30 +260,100 @@
   "calendarEvents": [],
   "reminders": [],
   "settings": {
-    "displayName": { "value": null, "provenance": "missing" },
-    "timezone": { "value": null, "codeDefault": "Asia/Jerusalem", "provenance": "missing" },
-    "weekStartsOn": { "value": 0, "provenance": "code_default" },
-    "availabilityMinutesPerWeekday": { "value": [null, null, null, null, null, null, null], "provenance": "code_default", "note": "not set at creation; the user's actual availability is missing" },
-    "defaultReminderMinutes": { "value": 15, "provenance": "code_default" },
-    "notifyInApp": { "value": true, "provenance": "code_default" },
-    "notifyBrowser": { "value": false, "provenance": "code_default" },
-    "mealReminders": { "value": [], "provenance": "code_default", "note": "none created by default — actual reminders missing" },
-    "mealPrepDay": { "value": 2, "provenance": "code_seed" },
-    "mealPrepBackupDay": { "value": 6, "provenance": "code_seed" },
-    "quietHours": { "value": null, "provenance": "missing" }
+    "displayName": {
+      "value": null,
+      "provenance": "missing"
+    },
+    "timezone": {
+      "value": null,
+      "codeDefault": "Asia/Jerusalem",
+      "provenance": "missing"
+    },
+    "weekStartsOn": {
+      "value": 0,
+      "provenance": "code_default"
+    },
+    "availabilityMinutesPerWeekday": {
+      "value": [
+        null,
+        null,
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "provenance": "code_default",
+      "note": "not set at creation; the user's actual availability is missing"
+    },
+    "defaultReminderMinutes": {
+      "value": 15,
+      "provenance": "code_default"
+    },
+    "notifyInApp": {
+      "value": true,
+      "provenance": "code_default"
+    },
+    "notifyBrowser": {
+      "value": false,
+      "provenance": "code_default"
+    },
+    "mealReminders": {
+      "value": [],
+      "provenance": "code_default",
+      "note": "none created by default — actual reminders missing"
+    },
+    "mealPrepDay": {
+      "value": 2,
+      "provenance": "code_seed"
+    },
+    "mealPrepBackupDay": {
+      "value": 6,
+      "provenance": "code_seed"
+    },
+    "quietHours": {
+      "value": null,
+      "provenance": "missing"
+    }
   },
   "schemaReference": {
-    "taskStatus": ["planned", "in_progress", "completed", "skipped", "postponed"],
-    "priority": ["high", "medium", "low"],
-    "recurrenceFreq": ["daily", "weekly", "monthly"],
+    "taskStatus": [
+      "planned",
+      "in_progress",
+      "completed",
+      "skipped",
+      "postponed"
+    ],
+    "priority": [
+      "high",
+      "medium",
+      "low"
+    ],
+    "recurrenceFreq": [
+      "daily",
+      "weekly",
+      "monthly"
+    ],
     "missedPolicy": {
       "carry": "stays in the overdue list until done or skipped",
       "skip": "the missed occurrence simply disappears from Today",
       "backup": "moves once to the backup weekday in the same week, then counts as missed"
     },
-    "habitFrequency": ["daily", "weekdays(days[])", "times_per_week(count)"],
-    "habitLogStatus": ["done", "skipped (excused, not a failure)"],
+    "habitFrequency": [
+      "daily",
+      "weekdays(days[])",
+      "times_per_week(count)"
+    ],
+    "habitLogStatus": [
+      "done",
+      "skipped (excused, not a failure)"
+    ],
     "occurrenceIdFormat": "<taskId>:<YYYY-MM-DD original date>",
-    "taskHistoryActions": ["created", "rescheduled", "status", "edited"]
+    "taskHistoryActions": [
+      "created",
+      "rescheduled",
+      "status",
+      "edited"
+    ]
   }
 }
