@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { Plus, Trash2, Download, Upload, LogOut, UserRound, Clock, Repeat, UtensilsCrossed, Bell, Sparkles, Cloud, HardDrive, Gamepad2 } from "lucide-react";
+import { Plus, Trash2, Download, Upload, LogOut, UserRound, Clock, Repeat, UtensilsCrossed, Bell, Sparkles, Cloud, HardDrive, Gamepad2, PackageOpen } from "lucide-react";
 import { useStore, useSettings } from "@/lib/store/store";
 import { updateSettings, saveTask, uid } from "@/lib/actions";
 import { SEED_IDS } from "@/lib/seed";
@@ -12,6 +12,7 @@ import { getBrowserSupabase } from "@/lib/supabase/client";
 import type { CollectionName, MealReminder } from "@/lib/types";
 import { Badge, Button, Card, Details, Disclosure, Field, Input, PageHeader, Select, Toggle, confirmDialog } from "@/components/ui";
 import { PushToggle } from "@/components/PushToggle";
+import { MigrationExport } from "@/components/MigrationExport";
 import { NotifySettings, XpSettings } from "@/components/game/NotifySettings";
 
 export default function SettingsPage() {
@@ -233,6 +234,10 @@ export default function SettingsPage() {
       </Card>
 
       <div id="data">
+      <Disclosure id="s-migrate" icon={<PackageOpen size={16} />} title="העברה למערכת AI חדשה" summary="כל הנתונים + פרומפט, בהורדה אחת">
+        <MigrationExport />
+      </Disclosure>
+
       <Disclosure id="s-data" icon={mode === "supabase" ? <Cloud size={16} /> : <HardDrive size={16} />} title="נתונים" summary={mode === "supabase" ? "בענן" : "מקומי · בדפדפן הזה"}>
         <p className="mb-3 text-sm text-stone-600 dark:text-stone-300">
           {mode === "supabase" ? "שמורים בענן, מוגנים בהתחברות." : "שמורים רק בדפדפן הזה — מומלץ לגבות."}
